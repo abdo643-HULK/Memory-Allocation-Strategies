@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+cfg-if = "1.0.3"
+derivative = "2.2"
+glam = "0.31"
+thiserror = { version = "2.0.17", default-features = false }
+anyhow = "1.0.100"
+static_assertions = "1.1.0"
+bitflags = "2.10.0"
+
+saga-alloc = { path = "./crates/alloc", version = "0.1.0" }
+saga-core = { path = "./crates/core", version = "0.1.0" }
+saga-pal = { path = "./crates/pal", version = "0.1.0" }
+saga-sync = { path = "./crates/sync", version = "0.1.0" }
+
+[workspace.dev-dependencies]
+rand = "0.9"
+criterion = "0.8.1"
+
+futures = "0.3"
+winit = "0.30.9"
+simple_logger = "5.0.0"
+
+[workspace.target.'cfg(target_vendor = "apple")'.dev-dependencies]
+block2 = "0.6"
+
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-foundation = "0.3"
+objc2-game-controller = "0.3"
+objc2-core-motion = "0.3"

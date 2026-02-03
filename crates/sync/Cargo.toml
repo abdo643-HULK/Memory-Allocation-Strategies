@@ -1,0 +1,26 @@
+[package]
+name = "saga-sync"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+saga-core = { workspace = true }
+# saga-alloc = { workspace = true }
+saga-pal = { workspace = true }
+
+spin = { version = "0.10.0", default-features = false, features = [
+    "once",
+    "spin_mutex",
+] }
+
+[lints.rust]
+unexpected_cfgs = { level = "allow", check-cfg = ['cfg(loom)'] }
+
+[dev-dependencies]
+test-log = "0.2.16"
+
+[target.'cfg(loom)'.dev-dependencies]
+loom = "0.7"
+
+[features]
+default = []

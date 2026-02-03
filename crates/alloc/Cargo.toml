@@ -1,0 +1,79 @@
+[package]
+name = "saga-alloc"
+version.workspace = true
+edition.workspace = true
+# One of the reasons why 1.81 is MSRV: https://doc.rust-lang.org/cargo/reference/features.html#dependency-features
+# Another reason are const blocks
+# Another reason is NonNull convenience methods which are not available until 1.80
+# Another reason is `hint::assert_unchecked` which is not available until 1.81
+# Another reason is `number.is_multiple_of(rhs)` which is not available until 1.87
+# Another reason is `NonNull::from_(ref/mut)` which is not available until 1.89
+# Another reason is `uint::wrapping_sub_signed` which is not available until 1.90
+rust-version = "1.90"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow", check-cfg = [
+	'cfg(no_global_oom_handling)',
+] }
+
+[lints.clippy]
+tabs_in_doc_comments = "allow"
+
+[dependencies]
+saga-core = { workspace = true }
+saga-pal = { workspace = true }
+saga-sync = { workspace = true }
+
+thiserror = { workspace = true }
+
+heapless = "0.9"
+intrusive-collections = { version = "0.10", features = [] }
+
+bit-struct = "0.3.2"
+deku = "0.20"
+
+static_assertions = { workspace = true }
+bitflags = { workspace = true }
+cfg-if = { workspace = true }
+
+const_format = "0.2.34"
+paste = "1.0.15"
+
+allocator-api2 = { version = "0.2.21", optional = true, default-features = false }
+
+[dev-dependencies]
+saga-core = { workspace = true, features = ["alloc"] }
+
+rand = "0.9.2"
+test-log = "0.2.16"
+wasm-bindgen-test = "0.3.37"
+criterion = { version = "0.8.1", features = ["html_reports"] }
+const_format = { version = "0.2.34", features = ["rust_1_83"] }
+glam = { workspace = true, features = ["fast-math", "debug-glam-assert"] }
+circular-buffer = "1.1.0"
+variadics_please = "1.1.0"
+
+dhat = "0.3"
+inventory = "0.3"
+
+[features]
+default = ["intrusive-collections"]
+std = ["allocator-api2?/std"]
+allocator_api = ["dep:allocator-api2"]
+intrusive-collections = []             # ["dep:intrusive-collections"]
+nightly = []
+
+[[bench]]
+name = "benchmark_allocators"
+harness = false
+# required-features = ["dep:saga_core/alloc"]
+
+[[bench]]
+name = "benchmark_game"
+harness = false
+required-features = ["std"]
+
+# [[test]]
+# name = "alloc"
+# path = "src/lib.rs"
+# required-features = ["allocator_api"]

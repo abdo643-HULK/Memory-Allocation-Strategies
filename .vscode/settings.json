@@ -1,101 +1,78 @@
 {
-	"editor.formatOnSave": true,
+    "editor.formatOnSave": true,
 
-	"[c]": {
-		"editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
-	},
-	"[cpp]": {
-		"editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
-	},
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
 
-	"rust-analyzer.checkOnSave": true,
-	"rust-analyzer.check.command": "clippy",
+    "rust-analyzer.checkOnSave": true,
+    "rust-analyzer.check.command": "clippy",
 
-	"rust-analyzer.check.features": [
-		"alloc",
-		"std",
-
-		"allocator_api",
-		"intrusive-collections",
-
-		"serde",
-
-		"wgpu",
-		"headless",
-
-		"hid",
-		"keyboard",
-		"mouse",
-		"joystick",
-		"gamepad",
-		"touch",
-		"sensor",
-
-		"utf-16",
-
-		"threaded"
-	],
-	// "rust-analyzer.check.features": "all",
-	// "rust-analyzer.check.allTargets": false,
-	"rust-analyzer.cargo.allTargets": false,
-	"rust-analyzer.runnables.extraEnv": {
-		"RUST_LOG": "debug"
-	},
-	// https://github.com/rust-lang/rust-analyzer/issues/3627
-	"rust-analyzer.rustfmt.extraArgs": ["+nightly"],
-	"rust-analyzer.runnables.extraTestBinaryArgs": [
-		// "--show-output",
-		"--nocapture"
-	],
-	"files.associations": {
-		"*.wgsl": "wgsl",
-		"__functional_base_03": "cpp",
-		"__hash_table": "cpp",
-		"__tree": "cpp",
-		"algorithm": "cpp",
-		"array": "cpp",
-		"atomic": "cpp",
-		"chrono": "cpp",
-		"compare": "cpp",
-		"type_traits": "cpp",
-		"limits": "cpp",
-		"memory": "cpp",
-		"ratio": "cpp",
-		"tuple": "cpp",
-		"variant": "cpp",
-		"ios": "c",
-		"stddef.h": "c",
-		"stdint.h": "c",
-		"__debug": "cpp",
-		"__functional_base": "cpp",
-		"__locale": "cpp",
-		"__split_buffer": "cpp",
-		"__string": "cpp",
-		"bitset": "cpp",
-		"cstddef": "cpp",
-		"cstdio": "cpp",
-		"cstdlib": "cpp",
-		"cstring": "cpp",
-		"ctime": "cpp",
-		"cwchar": "cpp",
-		"functional": "cpp",
-		"memory_resource": "cpp",
-		"initializer_list": "cpp",
-		"istream": "cpp",
-		"iterator": "cpp",
-		"locale": "cpp",
-		"mutex": "cpp",
-		"new": "cpp",
-		"optional": "cpp",
-		"ostream": "cpp",
-		"string": "cpp",
-		"string_view": "cpp",
-		"system_error": "cpp",
-		"thread": "cpp",
-		"typeinfo": "cpp",
-		"unordered_map": "cpp",
-		"utility": "cpp",
-		"vector": "cpp",
-		"malloc.h": "c"
-	}
+    "rust-analyzer.check.features": ["alloc", "std", "allocator_api", "intrusive-collections", "serde", "utf-16"],
+    // "rust-analyzer.check.features": "all",
+    // "rust-analyzer.check.allTargets": false,
+    "rust-analyzer.cargo.allTargets": false,
+    "rust-analyzer.runnables.extraEnv": {
+        "RUST_LOG": "debug"
+    },
+    // https://github.com/rust-lang/rust-analyzer/issues/3627
+    "rust-analyzer.rustfmt.extraArgs": ["+nightly"],
+    "rust-analyzer.runnables.extraTestBinaryArgs": [
+        // "--show-output",
+        "--nocapture"
+    ],
+    "files.associations": {
+        "*.wgsl": "wgsl",
+        "__functional_base_03": "cpp",
+        "__hash_table": "cpp",
+        "__tree": "cpp",
+        "algorithm": "cpp",
+        "array": "cpp",
+        "atomic": "cpp",
+        "chrono": "cpp",
+        "compare": "cpp",
+        "type_traits": "cpp",
+        "limits": "cpp",
+        "memory": "cpp",
+        "ratio": "cpp",
+        "tuple": "cpp",
+        "variant": "cpp",
+        "ios": "c",
+        "stddef.h": "c",
+        "stdint.h": "c",
+        "__debug": "cpp",
+        "__functional_base": "cpp",
+        "__locale": "cpp",
+        "__split_buffer": "cpp",
+        "__string": "cpp",
+        "bitset": "cpp",
+        "cstddef": "cpp",
+        "cstdio": "cpp",
+        "cstdlib": "cpp",
+        "cstring": "cpp",
+        "ctime": "cpp",
+        "cwchar": "cpp",
+        "functional": "cpp",
+        "memory_resource": "cpp",
+        "initializer_list": "cpp",
+        "istream": "cpp",
+        "iterator": "cpp",
+        "locale": "cpp",
+        "mutex": "cpp",
+        "new": "cpp",
+        "optional": "cpp",
+        "ostream": "cpp",
+        "string": "cpp",
+        "string_view": "cpp",
+        "system_error": "cpp",
+        "thread": "cpp",
+        "typeinfo": "cpp",
+        "unordered_map": "cpp",
+        "utility": "cpp",
+        "vector": "cpp",
+        "malloc.h": "c"
+    }
 }

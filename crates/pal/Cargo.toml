@@ -1,0 +1,54 @@
+[package]
+name = "saga-pal"
+version.workspace = true
+edition.workspace = true
+
+# [lints]
+# workspace = true
+
+[build-dependencies]
+saga-core = { path = "../core", features = ["build"] }
+
+[dependencies]
+saga-core = { workspace = true }
+
+static_assertions = { workspace = true }
+bitflags = { workspace = true }
+cfg-if = { workspace = true }
+
+atomic = "0.6.0"
+atomic-waker = "1.1.2"
+bytemuck = { version = "1.18.0", features = [
+	"aarch64_simd",
+	"align_offset",
+	"const_zeroed",
+	"derive",
+	"min_const_generics",
+	"must_cast",
+	"wasm_simd",
+	"zeroable_atomics",
+	"zeroable_maybe_uninit",
+] }
+pin-project-lite = "0.2.14"
+
+[target.'cfg(windows)'.dependencies]
+windows-link = "0.2"
+windows-core = { version = "0.62", default-features = false }
+windows-sys = { version = "0.61", features = [
+	"Win32_System_IO",
+	"Win32_System_Memory",
+	"Win32_Storage_FileSystem",
+	"Win32_Security",
+] }
+windows = { version = "0.62", default-features = false, features = [
+	"System",
+	"Win32_System_WinRT",
+	"Win32_System_IO",
+	"Win32_System_Memory",
+] }
+
+[features]
+default = []
+std = []
+# only affects windows
+utf-16 = []

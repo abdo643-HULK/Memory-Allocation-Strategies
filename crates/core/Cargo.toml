@@ -1,0 +1,27 @@
+[package]
+name = "saga-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+log = "0.4.21"
+type-uuid = { version = "0.1.2" }
+
+cfg-if = "1.0.0"
+static_assertions = "1.1.0"
+bitflags = "2.9.0"
+
+memchr = { version = "2.7.6", default-features = false, features = ["core"] }
+
+serde = { version = "1.0", default-features = false, optional = true }
+
+[build-dependencies]
+cfg_aliases = "0.2"
+
+
+[features]
+default = []
+alloc = []
+serde = ["dep:serde"]
+nightly = []
+build = []
