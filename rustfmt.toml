@@ -1,0 +1,23 @@
+edition = "2024"
+
+hard_tabs = true
+newline_style = "Unix"
+chain_width = 80
+max_width = 120
+imports_layout = "HorizontalVertical"
+group_imports = "Preserve"
+brace_style = "SameLineWhere"
+
+# use_small_heuristics = "Default"
+
+use_field_init_shorthand = true
+match_block_trailing_comma = true
+
+single_line_if_else_max_width = 100
+single_line_let_else_max_width = 100
+
+# the next two are not yet stable in rustfmt so we enable nightly for formatting 
+fn_single_line = true
+imports_granularity = "Crate"
+# where_single_line = true
+# merge_imports = true

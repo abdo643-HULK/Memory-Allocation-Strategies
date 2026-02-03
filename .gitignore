@@ -1,0 +1,9 @@
+.DS_Store
+
+# Rust specific
+
+target/
+!crates/target/
+
+# C++ specific
+vcpkg_installed/

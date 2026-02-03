@@ -1,0 +1,148 @@
+[alias]
+run-wasm = ["run", "--release", "--package", "run-wasm", "--"]
+
+[build]
+# build-stage = 1
+
+# target = ["x86_64-pc-windows-msvc"]
+# target = [
+# "x86_64-pc-windows-msvc",
+# "x86_64-uwp-windows-msvc",
+
+# "x86_64-apple-darwin",
+# "aarch64-linux-android",
+# "wasm32-unknown-unknown",
+# ]
+# target = ["x86_64-pc-windows-msvc", "wasm32-unknown-unknown", "x86_64-unknown-linux-gnu"]
+# target = ["x86_64-apple-darwin", "aarch64-apple-darwin", "wasm32-unknown-unknown"]
+# target = ["x86_64-apple-darwin"]
+# target = ["x86_64-unknown-linux-gnu"]
+
+[env]
+CARGO_TARGET_AARCH64_LINUX_ANDROID_AR = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-ar"
+
+AR_aarch64-linux-android = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-ar"
+CC_aarch64-linux-android = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang"
+CXX_aarch64-linux-android = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++"
+RANLIB_aarch64-linux-android = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-ranlib"
+
+CARGO_NDK_SYSROOT_PATH = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\sysroot"
+
+CFLAGS_aarch64-linux-android = "--target=aarch64-linux-android21"
+CXXFLAGS_aarch64-linux-android = "--target=aarch64-linux-android21"
+
+_CARGO_NDK_LINK_CLANG = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang"
+_CARGO_NDK_LINK_TARGET = "--target=aarch64-linux-android21"
+
+[target.x86_64-pc-windows-msvc]
+rustflags = [
+	# "--print",
+	# "link-args",
+
+	"-C",
+	"linker-flavor=msvc",
+
+	# "-C",
+	# "default-linker-libraries=true",
+
+	"-L",
+	"C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\um\\x64",
+
+	# "-C",
+	# "link-arg=/DEFAULTLIB:OneCore.lib",
+
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:advapi32.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:comctl32.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:comsupp.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:dbghelp.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:gdi32.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:gdiplus.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:guardcfw.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:kernel32.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:mmc.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:msimg32.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:msvcole.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:msvcoled.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:mswsock.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:ntstrsafe.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:ole2.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:ole2autd.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:ole2auto.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:ole2d.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:ole2ui.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:ole2uid.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:ole32.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:oleacc.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:oleaut32.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:oledlg.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:oledlgd.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:oldnames.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:runtimeobject.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:shell32.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:shlwapi.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:strsafe.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:urlmon.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:user32.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:userenv.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:wlmole.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:wlmoled.lib",
+	# "-C",
+	# "link-arg=/NODEFAULTLIB:OneCore.lib",
+]
+
+
+# [target.aarch64-apple-tvos]
+# build-stage = 1
+
+# [target.aarch64-apple-tvos-sim]
+# build-stage = 1
+
+# [target.'cfg(target_os = "android")']
+# linker = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang"
+
+# [target.aarch64-linux-android]
+# ar = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-ar"
+# linker = "E:\\Android\\Sdk\\ndk\\27.0.12077973\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang"
+# linker = "cargo-ndk"
+
+# ar = "llvm-ar" # $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_AR = $env:ANDROID_NDK_BIN/llvm-ar
+# linker = "clang" # $env:CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER = $env:ANDROID_NDK_BIN/clang --target=aarch64-linux-android21
+
+[target.wasm32-unknown-unknown]
+rustflags = ['--cfg=web_sys_unstable_apis']
+runner = 'wasm-bindgen-test-runner'
